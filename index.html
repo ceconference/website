@@ -105,6 +105,15 @@
   .btn:hover{transform:translateY(-2px)}
   .btn.primary{background:var(--lime);color:var(--navy)}
   .btn.ghost{border:2px solid var(--soft);color:var(--off)}
+  .about{max-width:1200px;width:100%;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(28px,7vw,96px);border-top:1px solid rgba(194,197,255,.18)}
+  .about h2{font-size:clamp(28px,4vw,44px);line-height:1.1;font-weight:700;margin-bottom:20px}
+  .about .about-lead{font-size:clamp(17px,1.9vw,21px);line-height:1.55;max-width:760px;color:var(--off)}
+  .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(32px,5vw,56px)}
+  .about-grid h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin-bottom:10px}
+  .about-grid p{color:var(--soft);font-size:16px;line-height:1.55}
+  .about .more{display:inline-block;margin-top:clamp(28px,4vw,44px);font-weight:700;color:var(--off);text-decoration:none;border-bottom:2px solid var(--lime);padding-bottom:2px}
+  .about .more:hover{color:var(--lime)}
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
   footer{padding:24px clamp(28px,7vw,96px);font-size:14px;color:var(--soft);
     max-width:1200px;width:100%;margin:0 auto;opacity:.8}
 </style>
@@ -140,6 +149,16 @@
     <a class="btn ghost" href="/archive/">Past editions</a>
   </div>
 </main>
+<section class="about" id="about">
+  <h2>About the conference</h2>
+  <p class="about-lead">Since 2017, the annual Central European Conference has brought students, academics, public figures and professionals together in London to discuss the topics, challenges and opportunities shaping Central Europe. Organised by the University of London Czech &amp; Slovak Societies, it is a neutral platform where students can debate, meet key figures from the region and broaden their horizons.</p>
+  <div class="about-grid">
+    <div><h3>Our history</h3><p>From 200+ attendees at the first edition in 2017, the conference has more than doubled in size, with a growing team and a wider range of speakers every year.</p></div>
+    <div><h3>Past speakers</h3><p>Karel Kovy Kovář, Iveta Radičová, Martin M. Šimečka, Pavel Fischer, Michael Žantovský, Timothy Garton Ash and many more.</p></div>
+    <div><h3>Our vision</h3><p>To turn the conference into a mobile project that expands the intellectual renown of Central European countries abroad, making the forum as representative of the region as possible.</p></div>
+  </div>
+  <a class="more" href="/archive/">Explore past editions →</a>
+</section>
 <footer>© 2027 Central European Conference · Organised by the LSE SU Czech &amp; Slovak Society</footer>
 <script>
 (() => {

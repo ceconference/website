@@ -158,3 +158,21 @@ a.card:hover{border-color:var(--lime);transform:translateY(-2px)}
   .menu a:not(.pill){display:none}
   .brand-logo{height:38px}
 }
+
+/* additions: about, credits, references, team intros */
+.about h2{margin-bottom:.5em}
+.about > div > p{max-width:72ch}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:36px}
+.about-cols p{color:var(--soft);font-size:var(--t0)}
+.about-cols h3{color:var(--lime)}
+.quote figcaption{flex-direction:row;align-items:center;gap:14px}
+.quote figcaption img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px}
+.qwho{display:flex;flex-direction:column}
+.hero-fig{margin:0}
+.hero-fig figcaption,.article figcaption{font-size:.8rem;color:var(--soft);margin-top:6px}
+.refs{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.refs h2{font-size:1.25rem}
+.refs ol{padding-left:1.2em;color:var(--soft);font-size:.9rem;display:grid;gap:8px}
+.refs a{color:var(--lime);word-break:break-all}
+.dept-intro{color:var(--soft);font-size:var(--t0);max-width:72ch;margin:-4px 0 18px}
+@media (max-width:820px){.about-cols{grid-template-columns:1fr}}
