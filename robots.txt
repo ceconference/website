@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /team/
+Disallow: /email/
+
+Sitemap: https://ceconference.uk/sitemap.xml

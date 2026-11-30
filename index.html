@@ -3,12 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Central European Conference 2027</title>
-<meta name="description" content="Central European Conference 2027 — 20 March 2027, LSE, London. Website coming soon.">
-<meta property="og:title" content="Central European Conference 2027">
-<meta property="og:description" content="20 March 2027 · LSE, London. Website coming soon.">
+<title>Central European Conference 2027 · 20 March · LSE, London</title>
+<meta name="description" content="The annual Central European Conference brings students, experts and professionals from Czechia, Slovakia, Poland and Hungary to the London School of Economics on 20 March 2027 to discuss security, politics, economics, media and the environment.">
+<link rel="canonical" href="https://ceconference.uk/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Central European Conference">
+<meta property="og:url" content="https://ceconference.uk/">
+<meta property="og:title" content="Central European Conference 2027 · 20 March · LSE, London">
+<meta property="og:description" content="The annual Central European Conference brings students, experts and professionals from Czechia, Slovakia, Poland and Hungary to the London School of Economics on 20 March 2027 to discuss security, politics, economics, media and the environment.">
+<meta property="og:image" content="https://ceconference.uk/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Central European Conference 2027 – 20 March 2027, LSE, London">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#000066">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23000066'/><path d='M9 16h12m-5-6 6 6-6 6' stroke='%23D4FF00' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Event",
+ "name": "Central European Conference 2027",
+ "alternateName": "CEC 2027",
+ "description": "The annual Central European Conference brings students, experts and professionals from Czechia, Slovakia, Poland and Hungary to the London School of Economics on 20 March 2027 to discuss security, politics, economics, media and the environment.",
+ "startDate": "2027-03-20",
+ "endDate": "2027-03-20",
+ "eventStatus": "https://schema.org/EventScheduled",
+ "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+ "location": {
+  "@type": "Place",
+  "name": "London School of Economics and Political Science",
+  "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "Houghton Street",
+   "addressLocality": "London",
+   "postalCode": "WC2A 2AE",
+   "addressCountry": "GB"
+  }
+ },
+ "image": [
+  "https://ceconference.uk/og-image.png"
+ ],
+ "url": "https://ceconference.uk/",
+ "organizer": {
+  "@type": "Organization",
+  "name": "Central European Conference",
+  "url": "https://ceconference.uk/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "Central European Conference",
+ "alternateName": [
+  "CEC",
+  "CE Conference"
+ ],
+ "url": "https://ceconference.uk/",
+ "logo": "https://ceconference.uk/icon-512.png",
+ "description": "Annual student-led conference on Central Europe, held in London since 2017 and organised by the LSE SU Czech & Slovak Society.",
+ "sameAs": [
+  "https://instagram.com/ce_conference"
+ ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
@@ -28,7 +92,7 @@
   .tag{display:inline-block;align-self:flex-start;background:var(--lime);color:var(--navy);
     font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
     padding:8px 14px;border-radius:999px;margin-bottom:clamp(24px,4vw,40px)}
-  .logo{width:min(100%,720px);height:auto;display:block}
+  .logo{width:min(100%,720px);height:auto;display:block;overflow:visible}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   h1{font-size:clamp(40px,8.5vw,112px);line-height:.98;font-weight:700;letter-spacing:-.02em}
   h1 .yr{color:var(--lime)}
@@ -70,7 +134,7 @@
   </g>
 </svg>
   <p class="meta"><strong>20 March 2027</strong> · LSE, London</p>
-  <p class="lead">Experts and students from Central Europe in London, discussing politics, security, economics, media and the environment. Full programme and tickets coming soon.</p>
+  <p class="lead">The annual student-led Central European Conference brings students, experts and professionals from Czechia, Slovakia, Poland and Hungary to the London School of Economics to discuss security, politics, economics, media and the environment. Full programme and tickets coming soon.</p>
   <div class="cta">
     <a class="btn primary" href="https://instagram.com/ce_conference" target="_blank" rel="noopener">Follow @ce_conference →</a>
     <a class="btn ghost" href="/archive/">Past editions</a>
@@ -81,48 +145,53 @@
 (() => {
   const ring = document.getElementById('ring');
   if (!ring) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
-  const CX = 416, CY = 433.6;           // centre of the arrow ring in SVG units
-  const PERIOD = 2.4, AMP = 28;          // seconds per pulse, max pull in SVG units
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const CX = 416, CY = 433.6;            // centre of the arrow ring in SVG units
+  const PERIOD = 2.4, AMP = 28;          // breathing: seconds per pulse, depth in SVG units
+  const FIELD = 620;                     // radius of the reactive field around the emblem
+  const REACH = 320;                     // how far the pull towards the cursor spreads
+  const PULL = 46;                       // max pull of the nearest arrows towards the cursor
+  const svg = ring.ownerSVGElement;
   const arrows = [...ring.querySelectorAll('path')].map(el => {
     const b = el.getBBox();
-    const dx = CX - (b.x + b.width / 2), dy = CY - (b.y + b.height / 2);
-    const len = Math.hypot(dx, dy) || 1;
-    const ang = Math.atan2(-dy, -dx);                              // position around the ring
-    return { el, ux: dx / len, uy: dy / len, phase: 0 };
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const dx = CX - x, dy = CY - y, len = Math.hypot(dx, dy) || 1;
+    return { el, x, y, ux: dx / len, uy: dy / len, base: Math.atan2(dy, dx), rot: 0, px: 0, py: 0 };
   });
-  let cur = 0, target = 0, last = null, idle = true, lastMove = 0;
-  const centre = () => {
-    const r = ring.getBoundingClientRect();
-    return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
-  };
+  let mouse = null, hover = 0;
   window.addEventListener('pointermove', e => {
     if (e.pointerType === 'touch') return;
-    const c = centre();
-    const a = Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180 / Math.PI;
-    if (last !== null) {
-      let d = a - last;
-      if (d > 180) d -= 360; else if (d < -180) d += 360;
-      target += d;                       // cumulative, so it keeps spinning round
-    }
-    last = a; idle = false; lastMove = performance.now();
+    const m = svg.getScreenCTM();
+    if (!m) return;
+    const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    mouse = { x: pt.x, y: pt.y };
   }, { passive: true });
-  document.addEventListener('pointerleave', () => { last = null; });
+  document.addEventListener('pointerleave', () => { mouse = null; });
+  const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
   const tick = now => {
-    if (now - lastMove > 2500) idle = true;
-    if (idle) target += 0.08;            // gentle drift when the mouse is still / on touch
-    cur += (target - cur) * 0.08;
-    ring.setAttribute('transform', `rotate(${cur.toFixed(2)} ${CX} ${CY})`);
-    // pulse: each arrow pulls toward the centre and eases back, staggered around the ring
-    const t = now / 1000;
-    arrows.forEach(a => {
-      const p = ((t / PERIOD + a.phase) % 1 + 1) % 1;            // 0..1 within the cycle
-      const s = p < 0.25 ? Math.sin(p / 0.25 * Math.PI / 2)       // quick pull in
-                         : Math.cos((p - 0.25) / 0.75 * Math.PI / 2); // slow ease back out
-      const d = AMP * Math.max(0, s);
-      a.el.setAttribute('transform', `translate(${(a.ux * d).toFixed(2)} ${(a.uy * d).toFixed(2)})`);
-    });
+    const inField = mouse && Math.hypot(mouse.x - CX, mouse.y - CY) < FIELD;
+    hover += ((inField ? 1 : 0) - hover) * 0.08;     // ~0.5 s cross-fade between the two states
+    // state 1 – breathing, shared beat; fades out while the cursor is in the field
+    const p = (now / 1000 / PERIOD) % 1;
+    const beat = p < 0.25 ? Math.sin(p / 0.25 * Math.PI / 2) : Math.cos((p - 0.25) / 0.75 * Math.PI / 2);
+    const breath = AMP * Math.max(0, beat) * (1 - hover);
+    for (const a of arrows) {
+      // state 2 – every arrow turns its tip towards the cursor, the nearest ones lean in
+      let rot = 0, px = 0, py = 0;
+      if (inField) {
+        const dx = mouse.x - a.x, dy = mouse.y - a.y, d = Math.hypot(dx, dy) || 1;
+        rot = wrap(Math.atan2(dy, dx) - a.base);
+        const w = Math.exp(-((d / REACH) ** 2));
+        const pull = Math.min(PULL * w, d * 0.5);
+        px = dx / d * pull; py = dy / d * pull;
+      }
+      a.rot += wrap(rot - a.rot) * 0.12;
+      a.px += (px - a.px) * 0.12; a.py += (py - a.py) * 0.12;
+      const tx = a.ux * breath + a.px, ty = a.uy * breath + a.py;
+      const deg = a.rot * 180 / Math.PI;
+      a.el.setAttribute('transform',
+        `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${deg.toFixed(2)} ${a.x.toFixed(1)} ${a.y.toFixed(1)})`);
+    }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
