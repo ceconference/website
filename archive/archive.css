@@ -158,3 +158,54 @@ a.card:hover{border-color:var(--lime);transform:translateY(-2px)}
   .menu a:not(.pill){display:none}
   .brand-logo{height:38px}
 }
+
+/* additions: about, credits, references, team intros */
+.about h2{margin-bottom:.5em}
+.about > div > p{max-width:72ch}
+.about-cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);margin-top:36px}
+.about-cols p{color:var(--soft);font-size:var(--t0)}
+.about-cols h3{color:var(--lime)}
+.quote figcaption{flex-direction:row;align-items:center;gap:14px}
+.quote figcaption img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px}
+.qwho{display:flex;flex-direction:column}
+.hero-fig{margin:0}
+.hero-fig figcaption,.article figcaption{font-size:.8rem;color:var(--soft);margin-top:6px}
+.refs{margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.refs h2{font-size:1.25rem}
+.refs ol{padding-left:1.2em;color:var(--soft);font-size:.9rem;display:grid;gap:8px}
+.refs a{color:var(--lime);word-break:break-all}
+.dept-intro{color:var(--soft);font-size:var(--t0);max-width:72ch;margin:-4px 0 18px}
+@media (max-width:820px){.about-cols{grid-template-columns:1fr}}
+
+.plist{list-style:none;display:grid;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.plist li{display:flex;flex-direction:column;font-size:var(--t0);line-height:1.35}
+.plist strong{color:var(--off)}
+.plist span{color:var(--soft);font-size:.9rem}
+.keynote.solo{grid-template-columns:1fr;max-width:820px}
+.keynote.solo h3{margin-top:12px;margin-bottom:2px}
+.keynote.solo .meta{margin-bottom:12px}
+.talks .card h4{margin-top:0}
+.talks .card p{color:var(--soft)!important}
+
+/* photo viewer */
+.gallery a{cursor:zoom-in}
+html.lb-open{overflow:hidden}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,30,.94);display:flex;align-items:center;justify-content:center;padding:56px 72px}
+.lb[hidden]{display:none}
+.lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.lb-img{max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb-count{color:var(--soft);font-size:.9rem;font-variant-numeric:tabular-nums}
+.lb button{position:absolute;background:none;border:0;color:var(--off);cursor:pointer;font:inherit;line-height:1;padding:12px;border-radius:999px}
+.lb button:hover,.lb button:focus-visible{color:var(--lime);outline:none}
+.lb-close{top:14px;right:18px;font-size:40px}
+.lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:64px}
+.lb-prev{left:10px}.lb-next{right:10px}
+@media (max-width:820px){.lb{padding:56px 8px}.lb-prev,.lb-next{font-size:44px;top:auto;bottom:14px;transform:none}.lb-prev{left:24px}.lb-next{right:24px}}
+/* 2023 success story talks */
+.round{margin:28px 0 14px;font-size:1.2rem}
+.speakers.grid2{grid-template-columns:repeat(auto-fill,minmax(440px,1fr))}
+.speaker details summary{cursor:pointer;font-weight:700;color:var(--lime,#d4ff00);margin-top:6px}
+.speaker details p{margin-top:.6em;font-size:var(--t0)}
+.speaker h3 a{color:inherit;text-decoration:none}
+.speaker .ph{aspect-ratio:1;border-radius:10px;background:var(--navy,#000066)}
+@media (max-width:560px){.speakers.grid2{grid-template-columns:1fr}}
