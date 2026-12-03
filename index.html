@@ -88,9 +88,9 @@
     font-family:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  /* glow centred on the arrow ring; --gx/--gy set by script, in px from the page top-left */
+  /* original corner glow, sized to the first screen so it fades into --deep instead of stopping */
   body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(circle at var(--gx,30%) var(--gy,40vh),#0a0a8a 0,var(--navy) min(560px,70vw),var(--deep) min(1300px,160vw))}
+    background:radial-gradient(ellipse 120vw 110vh at 80% 0%,#0a0a8a 0%,var(--navy) 45%,var(--deep) 100%) no-repeat}
   main{flex:1;display:flex;flex-direction:column;justify-content:center;
     padding:clamp(28px,7vw,96px);max-width:1200px;width:100%;margin:0 auto}
   .tag{display:inline-block;align-self:flex-start;background:var(--lime);color:var(--navy);
@@ -167,15 +167,7 @@
 <script>
 (() => {
   const ring = document.getElementById('ring');
-  function placeGlow(){
-    const r = ring.getBoundingClientRect();
-    // optical correction: nudge right by 5 % of the ring width to balance the wordmark
-    document.body.style.setProperty('--gx', (r.left + r.width*0.55 + scrollX) + 'px');
-    document.body.style.setProperty('--gy', (r.top + r.height/2 + scrollY) + 'px');
-  }
-  placeGlow();
-  addEventListener('resize', placeGlow);
-  document.fonts && document.fonts.ready.then(placeGlow);
+
   if (!ring) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const CX = 416, CY = 433.6;            // centre of the arrow ring in SVG units
