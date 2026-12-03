@@ -169,7 +169,8 @@
   const ring = document.getElementById('ring');
   function placeGlow(){
     const r = ring.getBoundingClientRect();
-    document.body.style.setProperty('--gx', (r.left + r.width/2 + scrollX) + 'px');
+    // optical correction: nudge right by 5 % of the ring width to balance the wordmark
+    document.body.style.setProperty('--gx', (r.left + r.width*0.55 + scrollX) + 'px');
     document.body.style.setProperty('--gy', (r.top + r.height/2 + scrollY) + 'px');
   }
   placeGlow();
