@@ -21,6 +21,7 @@
 <meta name="theme-color" content="#000066">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">
@@ -79,14 +80,17 @@
 <style>
   :root{--navy:#000066;--deep:#00003D;--bright:#3B3BF5;--soft:#C2C5FF;--lime:#D4FF00;--off:#F5F5F0}
   *{box-sizing:border-box;margin:0;padding:0}
-  html,body{height:100%}
+  html{background:var(--deep)}
   body{
-    min-height:100vh;display:flex;flex-direction:column;
-    background:radial-gradient(ellipse at 80% 0%,#0a0a8a 0%,var(--navy) 45%,var(--deep) 100%);
+    min-height:100vh;display:flex;flex-direction:column;position:relative;isolation:isolate;
+    background:var(--deep);
     color:var(--off);
     font-family:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
   }
+  /* glow centred on the arrow ring; --gx/--gy set by script, in px from the page top-left */
+  body::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(circle at var(--gx,30%) var(--gy,40vh),#0a0a8a 0,var(--navy) min(560px,70vw),var(--deep) min(1300px,160vw))}
   main{flex:1;display:flex;flex-direction:column;justify-content:center;
     padding:clamp(28px,7vw,96px);max-width:1200px;width:100%;margin:0 auto}
   .tag{display:inline-block;align-self:flex-start;background:var(--lime);color:var(--navy);
@@ -163,6 +167,14 @@
 <script>
 (() => {
   const ring = document.getElementById('ring');
+  function placeGlow(){
+    const r = ring.getBoundingClientRect();
+    document.body.style.setProperty('--gx', (r.left + r.width/2 + scrollX) + 'px');
+    document.body.style.setProperty('--gy', (r.top + r.height/2 + scrollY) + 'px');
+  }
+  placeGlow();
+  addEventListener('resize', placeGlow);
+  document.fonts && document.fonts.ready.then(placeGlow);
   if (!ring) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const CX = 416, CY = 433.6;            // centre of the arrow ring in SVG units
