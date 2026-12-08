@@ -1,6 +1,6 @@
 /* Central European Conference – archive styles (palette & type scale from the CEC identity) */
 :root{
-  --navy:#000066; --deep:#00003D; --bright:#3B3BF5; --soft:#C2C5FF; --lime:#D4FF00; --off:#F5F5F0;
+  --navy:#000066; --deep:#00003D; --bright:#3B3BF5; --soft:#C2C5FF; --lime:#D4FF00; --off:#F5F5F5;
   --line:rgba(194,197,255,.18);
   /* modular scale, ratio 1.5 */
   --t0:1rem; --t1:1.125rem; --t2:1.6875rem; --t3:2.53rem; --t4:clamp(2.6rem,6vw,3.8rem);
